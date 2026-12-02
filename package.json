@@ -1,0 +1,1 @@
+{"description":"Aangan Cafe, Civil Lines, Jalandhar. A PerfectManus QR table ordering demo built for Aangan Cafe with its real menu. In memory data, resets on restart.","engines":{"node":">=18"},"name":"aangan-cafe-demo-app","private":true,"scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
