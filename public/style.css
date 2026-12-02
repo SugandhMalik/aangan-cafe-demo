@@ -1,0 +1,177 @@
+:root{
+  --bg:#0A0E09; --surface:#141A12; --surface2:#1C241A; --border:#2B3626;
+  --text:#F2F6EE; --muted:#A9BFA2; --green:#35873F; --green2:#79C77E;
+  --gold:#E3B341; --red:#E0655F; --radius:16px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:15px; line-height:1.45}
+button{font-family:inherit; cursor:pointer}
+input,textarea,select{font-family:inherit; font-size:15px}
+.wrap{max-width:560px; margin:0 auto; padding:0 14px 110px}
+
+/* header */
+header.top{position:sticky; top:0; z-index:30; background:rgba(10,14,9,.96); border-bottom:1px solid var(--border); padding:12px 14px}
+.topIn{max-width:560px; margin:0 auto; display:flex; align-items:center; gap:10px}
+.logoDot{width:38px; height:38px; border-radius:12px; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:19px; flex:none}
+.topIn h1{font-size:17px; margin:0; line-height:1.2}
+.topIn .tag{color:var(--muted); font-size:12px}
+.tableBadge{margin-left:auto; background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:6px 11px; border-radius:999px; font-size:13px; font-weight:600; flex:none}
+.tableBadge button{background:none; border:none; color:var(--green2); font-weight:700; font-size:13px; padding:0 0 0 6px}
+
+/* generic cards */
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin:12px 0}
+.card h3{margin:0 0 8px; font-size:15px}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.btn{background:var(--green); color:#fff; border:none; border-radius:12px; padding:12px 18px; font-size:15px; font-weight:700; width:100%}
+.btn:active{transform:scale(.99)}
+.btn.ghost{background:var(--surface2); color:var(--text); border:1px solid var(--border)}
+.btn.sm{width:auto; padding:8px 14px; font-size:13px; border-radius:10px}
+.btn:disabled{opacity:.45}
+.field{width:100%; background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:12px; padding:12px; margin:6px 0 12px}
+label.lbl{font-size:13px; color:var(--muted); font-weight:600}
+
+/* table picker */
+.tableGrid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:8px}
+.tableGrid a{display:block; text-align:center; padding:16px 0; background:var(--surface2); border:1px solid var(--border); border-radius:14px; color:var(--text); text-decoration:none; font-weight:700; font-size:16px}
+.areaName{margin:16px 0 4px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700}
+
+/* service strip */
+.strip{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 2px}
+.pill{background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:999px; padding:9px 4px; font-size:13px; font-weight:600}
+.pill.sent{background:var(--green); border-color:var(--green); color:#fff}
+.pill:disabled{opacity:.85}
+
+/* wifi + info cards */
+.wifiCard{display:flex; align-items:center; gap:12px}
+.wifiCard .grow{flex:1}
+.copyBtn{background:var(--surface2); border:1px solid var(--border); color:var(--green2); border-radius:10px; padding:8px 12px; font-weight:700; font-size:13px}
+
+/* controls */
+.controls{display:flex; gap:8px; align-items:center; margin:10px 0}
+.searchBox{flex:1; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:999px; padding:10px 14px}
+.toggle{display:flex; align-items:center; gap:7px; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:8px 12px; font-size:13px; font-weight:600; color:var(--muted)}
+.toggle .sw{width:34px; height:19px; border-radius:999px; background:var(--surface2); border:1px solid var(--border); position:relative; flex:none}
+.toggle .sw::after{content:""; position:absolute; top:2px; left:2px; width:13px; height:13px; border-radius:50%; background:var(--muted); transition:.15s}
+.toggle.on{color:var(--text)} .toggle.on .sw{background:var(--green); border-color:var(--green)}
+.toggle.on .sw::after{left:17px; background:#fff}
+
+/* category rail */
+.rail{display:flex; gap:8px; overflow-x:auto; padding:4px 0 8px; scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex:none; background:var(--surface); border:1px solid var(--border); color:var(--muted); border-radius:999px; padding:8px 14px; font-size:13px; font-weight:600}
+.rail button.on{background:var(--green); border-color:var(--green); color:#fff}
+
+/* dish cards */
+.dish{display:flex; gap:12px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px; margin:10px 0}
+.dish img{width:86px; height:86px; border-radius:50%; object-fit:cover; flex:none; background:var(--surface2)}
+.dish .info{flex:1; min-width:0}
+.dish h4{margin:0 0 2px; font-size:15px}
+.dish .desc{color:var(--muted); font-size:13px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.price{font-weight:700; margin-top:4px}
+.vegDot{display:inline-block; width:11px; height:11px; border:1.5px solid var(--green2); border-radius:3px; position:relative; vertical-align:-1px; margin-right:6px}
+.vegDot::after{content:""; position:absolute; inset:2px; border-radius:50%; background:var(--green2)}
+.vegDot.nonveg{border-color:var(--red)} .vegDot.nonveg::after{background:var(--red)}
+.ratingLine{color:var(--gold); font-size:12px; font-weight:700; margin-top:2px}
+.ratingLine span{color:var(--muted); font-weight:500}
+.addBtn{background:var(--green); color:#fff; border:none; border-radius:10px; padding:9px 16px; font-weight:800; font-size:13px; align-self:flex-start}
+.stepper{display:flex; align-items:center; gap:2px; background:var(--green); border-radius:10px; overflow:hidden; align-self:flex-start}
+.stepper button{background:none; border:none; color:#fff; font-size:17px; font-weight:800; width:32px; height:36px}
+.stepper .qty{color:#fff; font-weight:800; min-width:20px; text-align:center}
+.offTag{color:var(--red); font-size:12px; font-weight:700}
+
+/* combination and meal suggestions */
+.pairHead{font-size:12px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin:14px 0 2px}
+.pairRow{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border)}
+.pairRow:last-child{border-bottom:none}
+.pairRow img{width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; background:var(--surface2)}
+.pairInfo{flex:1; min-width:0}
+.pairName{font-weight:700; font-size:14px}
+
+/* cart bar */
+.cartBar{position:fixed; left:0; right:0; bottom:0; z-index:40; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:linear-gradient(transparent, rgba(11,14,12,.9) 30%)}
+.cartBarIn{max-width:560px; margin:0 auto; display:flex; gap:8px}
+.cartMain{flex:1; background:var(--green); color:#fff; border:none; border-radius:14px; padding:14px; font-size:15px; font-weight:800; display:flex; justify-content:space-between}
+.iconBtn{background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:14px; padding:0 16px; font-weight:700; font-size:14px; position:relative}
+.iconBtn .bdg{position:absolute; top:-6px; right:-6px; background:var(--red); color:#fff; font-size:11px; border-radius:999px; padding:2px 7px; font-weight:800}
+
+/* sheets */
+.sheetBack{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:50; display:none}
+.sheetBack.open{display:block}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:51; background:var(--surface); border-radius:22px 22px 0 0; border-top:1px solid var(--border); max-height:82dvh; overflow-y:auto; padding:18px 16px calc(18px + env(safe-area-inset-bottom)); display:none; max-width:560px; margin:0 auto}
+.sheet.open{display:block}
+.sheet h3{margin:0 0 10px; font-size:17px}
+.sheet .x{float:right; background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:50%; width:32px; height:32px; font-size:15px}
+.row{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:none}
+.lineItem{display:flex; justify-content:space-between; padding:3px 0; font-size:14px}
+
+/* orders */
+.orderCard{background:var(--surface2); border:1px solid var(--border); border-radius:14px; padding:12px; margin:10px 0}
+/* Live status panel with the timing animation, ported from Zoka:
+   animated scene per status, segmented progress, ticking countdown
+   box. Colours follow the Demo identity, near black, white, green. */
+.mo-status{display:flex; gap:12px; align-items:center; margin-top:12px; background:linear-gradient(135deg,#17573A,#0E3D27); border-radius:14px; padding:12px}
+.mo-status-main{flex:1; min-width:0}
+.mo-status-title{font-size:15px; font-weight:700; color:#fff}
+.mo-status-sub{font-size:12px; color:#C9E7D4; margin-top:1px}
+.os-scenes{position:relative; width:56px; height:56px; flex:0 0 56px}
+.os-scene{position:absolute; inset:0; opacity:0; transition:opacity .45s}
+.os-scene.on{opacity:1}
+.os-segs{display:flex; gap:5px; margin-top:8px}
+.os-seg{flex:1; height:4px; border-radius:99px; background:#0A2A1E; transition:background .5s}
+.os-seg.done{background:#2FBF7F}
+.mo-readyline{font-size:11.5px; color:#A9BFAF; margin-top:7px}
+.mo-timerbox{margin-left:auto; flex:0 0 auto; background:#04231A; border-radius:10px; padding:8px 10px; text-align:center}
+.mo-timerbox span{display:block; font-size:9px; font-weight:600; letter-spacing:.12em; color:#A9BFAF}
+.mo-timerbox .os-timer{font-size:20px; font-weight:700; color:#fff; line-height:1.15; font-variant-numeric:tabular-nums}
+.os-ring{transform-box:fill-box; transform-origin:center; opacity:0}
+.os-scene.on .os-ring{animation:osRing 1.6s ease-out infinite}
+@keyframes osRing{0%{transform:scale(1); opacity:.7} 100%{transform:scale(1.22); opacity:0}}
+.os-check{stroke-dasharray:34; stroke-dashoffset:34}
+.os-scene.on .os-check{animation:osDraw .6s .15s ease forwards}
+@keyframes osDraw{to{stroke-dashoffset:0}}
+.statusPill{font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--gold)}
+.statusPill.paid{color:var(--green2); border-color:var(--green)}
+
+/* chat */
+.chatBox{display:flex; flex-direction:column; gap:8px; max-height:46dvh; overflow-y:auto; padding:4px 0 10px}
+.msg{max-width:82%; padding:9px 12px; border-radius:14px; font-size:14px}
+.msg.me{align-self:flex-end; background:var(--green); color:#fff; border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start; background:var(--surface2); border:1px solid var(--border); border-bottom-left-radius:4px}
+.msg .who{font-size:11px; opacity:.75; display:block; margin-bottom:2px}
+.chatSend{display:flex; gap:8px}
+.chatSend input{flex:1; background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:12px; padding:11px}
+.chatSend button{background:var(--green); color:#fff; border:none; border-radius:12px; padding:0 18px; font-weight:800}
+
+/* tip + stars */
+.tipRow{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+.tipRow button{background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:999px; padding:9px 15px; font-weight:700; font-size:14px}
+.tipRow button.on{background:var(--green); border-color:var(--green); color:#fff}
+.stars{display:inline-flex; gap:4px; font-size:24px; color:var(--border)}
+.stars button{background:none; border:none; font-size:24px; color:var(--border); padding:0 2px}
+.stars button.on{color:var(--gold)}
+
+/* game */
+.ttt{display:grid; grid-template-columns:repeat(3,74px); gap:8px; justify-content:center; margin:10px 0}
+.ttt button{height:74px; font-size:32px; font-weight:800; background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:14px}
+.ttt button.win{background:var(--green); color:#fff}
+
+/* welcome hub */
+.hubHero{text-align:center; padding:22px 6px 6px}
+.hubLogo{width:64px; height:64px; border-radius:20px; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:32px; margin:0 auto 10px}
+.hubHero h2{margin:0 0 4px; font-size:22px}
+.hubGrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+.hubCard{display:flex; flex-direction:column; align-items:flex-start; gap:5px; text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:18px 16px; color:var(--text); text-decoration:none; min-height:132px}
+.hubCard.primary{background:var(--green); border-color:var(--green); color:#fff}
+.hubCard.primary .hubSub{color:#D9EFE4}
+.hubIcon{font-size:27px}
+.hubTitle{font-weight:800; font-size:16px; line-height:1.25}
+.hubSub{font-size:12.5px; color:var(--muted); line-height:1.35}
+#hubHome, #hubHomeText{cursor:pointer}
+
+.welcome{background:linear-gradient(90deg,#123527,var(--surface)); border:1px solid var(--green); border-radius:var(--radius); padding:13px 14px; margin:12px 0; font-weight:600}
+.footNote{text-align:center; color:var(--muted); font-size:12px; margin:22px 0 4px}
+.hidden{display:none !important}
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:96px; z-index:80; background:var(--green); color:#fff; padding:11px 18px; border-radius:999px; font-weight:700; font-size:14px; display:none; box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.show{display:block}

@@ -1,0 +1,251 @@
+:root{
+  --bg:#0A0E09; --surface:#141A12; --surface2:#1C241A; --border:#2B3626;
+  --text:#F2F6EE; --muted:#A9BFA2; --green:#35873F; --green2:#79C77E;
+  --gold:#E3B341; --red:#E0655F; --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:14.5px}
+button{font-family:inherit; cursor:pointer}
+input,select,textarea{font-family:inherit; font-size:14.5px}
+.hidden{display:none !important}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.btn{background:var(--green); color:#fff; border:none; border-radius:10px; padding:10px 16px; font-weight:700; font-size:14px}
+.btn.ghost{background:var(--surface2); color:var(--text); border:1px solid var(--border)}
+.btn.red{background:#7A2E2A} .btn.sm{padding:7px 12px; font-size:13px}
+.btn:disabled{opacity:.45}
+.field{width:100%; background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:10px; padding:10px; margin:5px 0 11px}
+label.lbl{font-size:12.5px; color:var(--muted); font-weight:600}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin:0 0 12px}
+.card h3{margin:0 0 10px; font-size:15.5px}
+.row{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:none}
+
+/* login */
+.loginWrap{max-width:380px; margin:9vh auto; padding:0 16px}
+.codeRow{display:flex; gap:8px; justify-content:center; margin:14px 0}
+.codeRow button{flex:1; background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:12px; padding:13px 0; font-weight:700}
+.codeRow button:hover{border-color:var(--green)}
+
+/* shell */
+.shell{display:flex; min-height:100dvh}
+.side{width:216px; flex:none; background:var(--surface); border-right:1px solid var(--border); padding:14px 10px; position:sticky; top:0; height:100dvh; overflow-y:auto}
+.side .brand{font-weight:800; font-size:15px; padding:2px 8px 4px}
+.side .roleLine{color:var(--muted); font-size:12px; padding:0 8px 12px}
+.navBtn{display:flex; justify-content:space-between; align-items:center; width:100%; text-align:left; background:none; border:none; color:var(--muted); padding:10px; border-radius:10px; font-size:14px; font-weight:600; margin:2px 0}
+.navBtn.on{background:var(--surface2); color:var(--text)}
+.navBtn .bdg{background:var(--red); color:#fff; font-size:11px; border-radius:999px; padding:1px 7px; font-weight:800}
+.main{flex:1; padding:16px; min-width:0; max-width:1060px}
+.main h2{margin:2px 0 14px; font-size:19px}
+@media (max-width:760px){
+  .shell{flex-direction:column}
+  .side{width:100%; height:auto; position:static; display:block}
+  .side .navWrap{display:flex; overflow-x:auto; gap:4px; padding-bottom:4px}
+  .navBtn{flex:none; width:auto}
+}
+
+/* order cards */
+.orderCard{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:13px; margin:0 0 12px}
+.orderCard.platform{border-color:#5A4A17}
+.badge{font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:#14301A; color:var(--green2); border:1px solid var(--green)}
+.badge.new{background:var(--surface2); color:var(--gold); border-color:#5A4A17}
+.badge.src{background:#26314F; color:#A9C3F5; border-color:#3A4A73}
+.chip{font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--surface2); border:1px solid var(--border); color:var(--muted)}
+.lineItem{display:flex; justify-content:space-between; padding:2.5px 0; font-size:14px}
+.actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center}
+.actions select{background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:9px}
+.timerTxt{color:var(--green2); font-weight:700; font-size:13px}
+
+/* floor */
+.floorWrap{position:relative; overflow:auto; -webkit-overflow-scrolling:touch}
+/* The canvas keeps a generous minimum size so every table has clear
+   space around it for its chairs, job pill and queue badge; on a
+   phone the floor pans inside the wrap instead of crowding. */
+.floorCanvas{position:relative; width:100%; min-width:960px; aspect-ratio:4/3; min-height:300px; border:1px solid #2E2E2E; border-radius:12px; background:#000; overflow:hidden}
+.floorBg{position:absolute; inset:0; background-size:cover; background-position:center}
+.floorShade{position:absolute; inset:0; background:rgba(4,8,6,.55)}
+/* Base tile footprint (Sam, 2026-11-27): every table reads bigger
+   at a glance, about a third larger than the first build. The per
+   table size setting scales from this base. The seat wrap and the
+   chair maths in staff.js use these same numbers. */
+.floorTable{position:absolute; transform:translate(-50%,-50%); width:85px; height:85px; z-index:2;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border:1.5px solid var(--border); background:var(--surface2); color:var(--text); text-align:center;
+  padding:3px; line-height:1.15; border-radius:14px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.floorTable b{font-size:16px; color:var(--green2)}
+.floorTable span{font-size:11.5px; font-weight:600; letter-spacing:.02em}
+.floorTable small{font-size:11px; color:var(--muted)}
+.floorTable .reqLine{color:var(--gold); font-weight:700}
+.floorTable.ft-round{border-radius:50%}
+.floorTable.ft-rectangle{width:128px; height:72px}
+.floorTable.st-busy{border-color:var(--green); background:#14301A}
+.floorTable.st-pending{border-color:var(--gold); background:#3A2F10; animation:fpulse 1.6s ease-in-out infinite}
+/* Payment state is the tile colour (Sam, 2026-11-27): red while any
+   of today's bills at the table are still due, green in the app
+   green family once today's bills are fully paid. A table with no
+   bills today keeps the plain looks above. */
+.floorTable.pay-due{border-color:var(--red); background:#471712; box-shadow:0 0 0 2px rgba(224,101,95,.35), 0 2px 6px rgba(0,0,0,.35)}
+.floorTable.pay-paid{border-color:var(--green2); background:#16402C; box-shadow:0 0 0 2px rgba(87,185,143,.30), 0 2px 6px rgba(0,0,0,.35)}
+@keyframes fpulse{0%,100%{box-shadow:0 0 0 0 rgba(233,185,73,.45)}50%{box-shadow:0 0 0 7px rgba(233,185,73,0)}}
+.floorTable.sel{outline:3px solid var(--green2); outline-offset:1px}
+.floorCanvas.canDrag .floorTable{touch-action:none; cursor:grab}
+.floorCanvas.canDrag{touch-action:none}
+/* Touch dragging on real phones (Sam, 2026-11-27): touch-action
+   alone is not enough, because some phone browsers ignore it and
+   take the gesture over for scrolling. The tiles also need the
+   long press callout and text selection off, so a press and hold
+   before moving cannot cancel the pointer sequence, and the staff
+   script blocks the scroll takeover itself during a tile drag. */
+.floorCanvas.canDrag .floorTable{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+.floorCanvas.canDrag .floorTable img{-webkit-user-drag:none}
+.floorCanvas.canDrag .seat-dots-wrap{touch-action:none}
+.floorTable.dragging{z-index:7; cursor:grabbing; box-shadow:0 6px 18px rgba(0,0,0,.5); will-change:transform}
+.seat-dots-wrap.dragging{will-change:transform}
+.floorTable.gsel{outline:3px solid var(--green); outline-offset:2px; box-shadow:0 0 0 5px rgba(30,122,90,.30), 0 2px 6px rgba(0,0,0,.35)}
+.floorSelRect{position:absolute; z-index:6; border:1.5px solid var(--green2); background:rgba(30,122,90,.20); border-radius:4px; pointer-events:none}
+.floorSelBar{display:flex; justify-content:space-between; align-items:center; gap:10px; background:#14301A; border:1px solid var(--green); border-radius:10px; padding:8px 12px; margin:0 0 8px; font-weight:700; font-size:13.5px}
+.floorHead{display:flex; justify-content:space-between; align-items:center; gap:10px}
+.floorHead h2{margin:0}
+.floorEditBar{background:#14301A; border:1px solid var(--green); border-radius:10px; padding:8px 12px; margin:0 0 8px; font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.floorEditBar .btn{margin-left:auto}
+.seat-dots-layer{position:absolute; inset:0; z-index:3; pointer-events:none}
+.seat-dots-wrap{position:absolute; width:85px; height:85px; transform:translate(-50%,-50%); pointer-events:none}
+.seat-dots-wrap.ftw-rectangle{width:128px; height:72px}
+.seat-chair{position:absolute; width:20px; height:13px; border-radius:5px; background:#232B26; border:2px solid var(--green); pointer-events:none; box-shadow:0 1px 3px rgba(0,0,0,.4)}
+
+/* floor attention board (ported from the live system, 2026-11-27):
+   the queue number badge at the top right in the urgency colour,
+   the job pill opening out of the tile, dish photos on the surface
+   and the state pill under the table name. On the right hand side
+   of the floor the pill opens to the left instead, so it always
+   stays on the floor where it can be read and tapped. */
+.floorTable.has-attn{z-index:4}
+.floorTable .ft-badge{position:absolute; top:-11px; right:-11px; width:26px; height:26px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:800; line-height:1;
+  color:#fff; background:#5B8377; border:1.5px solid #0B0E0C; box-shadow:0 2px 6px rgba(0,0,0,.3); z-index:5; pointer-events:none}
+.floorTable .ft-badge.urg-red{background:#C62F24}
+.floorTable .ft-badge.urg-orange{background:#D97A16}
+.floorTable .ft-badge.urg-yellow{background:#E9BE1B; color:#4A3800}
+.floorTable .ft-pill{position:absolute; top:-11px; left:calc(100% - 1px); height:26px; z-index:3;
+  display:inline-flex; align-items:center; gap:5px; padding:0 11px; white-space:nowrap; cursor:pointer;
+  background:#232B26; color:#EDF5EF; border:1.5px solid #2C3D31; border-left:4px solid #5B8377;
+  border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.18); font-size:12.5px; font-weight:700; line-height:1}
+.floorTable .ft-pill.urg-red{border-left-color:#C62F24}
+.floorTable .ft-pill.urg-orange{border-left-color:#D97A16}
+.floorTable .ft-pill.urg-yellow{border-left-color:#D9A400}
+.floorTable .ft-pill.flip{left:auto; right:calc(100% - 1px); border-left-width:1.5px; border-right:4px solid #5B8377}
+.floorTable .ft-pill.flip.urg-red{border-right-color:#C62F24}
+.floorTable .ft-pill.flip.urg-orange{border-right-color:#D97A16}
+.floorTable .ft-pill.flip.urg-yellow{border-right-color:#D9A400}
+.floorTable .ft-pill-txt{font-size:12.5px; font-weight:700}
+.floorTable .ft-more{font-size:11px; font-weight:800; color:#9DB4A8}
+.floorTable .ft-photos{display:flex; gap:3px; justify-content:center; pointer-events:none; line-height:0}
+.floorTable .ft-photo{width:25px; height:25px; border-radius:50%; object-fit:cover; border:1.5px solid rgba(255,255,255,.85); box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.floorTable.ft-rectangle .ft-photo{width:21px; height:21px}
+.floorTable .ft-state{pointer-events:none; font-size:10.5px; font-weight:800; letter-spacing:.03em; padding:3px 10px; border-radius:999px; line-height:1.25; white-space:nowrap}
+.floorTable .ft-state.st-help{background:#C62F24; color:#fff}
+.floorTable .ft-state.st-bill{background:#2563EB; color:#fff}
+.floorTable .ft-state.st-eating{background:#35873F; color:#fff}
+.floorTable .ft-state.st-ordering{background:#D97A16; color:#fff}
+.floorTable .guestLine{color:var(--gold); font-weight:700}
+
+/* floor legend */
+.floor-legend{display:flex; gap:14px; flex-wrap:wrap; margin:2px 0 10px; font-size:12.5px; color:var(--muted)}
+.fl-item{display:inline-flex; align-items:center; gap:6px}
+.fl-dot{width:12px; height:12px; border-radius:50%; display:inline-block; border:1.5px solid var(--border); background:var(--surface2)}
+.fl-dot.lg-eating{background:#35873F; border-color:#35873F}
+.fl-dot.lg-ordering{background:#D97A16; border-color:#D97A16}
+.fl-dot.lg-bill{background:#2563EB; border-color:#2563EB}
+.fl-dot.lg-help{background:#C62F24; border-color:#C62F24}
+.fl-tile{width:14px; height:14px; border-radius:4px; display:inline-block; border:1.5px solid var(--border); background:var(--surface2)}
+.fl-tile.lg-paid{background:#16402C; border-color:var(--green2)}
+.fl-tile.lg-due{background:#471712; border-color:var(--red)}
+
+/* floor banner: the head of the attention queue, its wait ticking
+   once a second */
+.attn-banner{display:flex; align-items:center; gap:12px; margin-top:10px; padding:10px 12px; border-radius:12px; background:#3A1512; border:1.5px solid #C62F24; color:#FDECEA}
+.attn-banner.hidden{display:none}
+.attn-banner-txt{display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:1; font-size:13px}
+.attn-banner-txt b{font-size:14px}
+.attn-banner-time{font-weight:800; font-variant-numeric:tabular-nums}
+
+/* table notifications: rows inside the table panel and the
+   separate screen a job pill tap opens */
+.notifHead{margin:14px 0 8px; font-size:14.5px}
+.notif-row{border:1px solid var(--border); border-left:4px solid var(--border); border-radius:10px; padding:9px 11px; margin:0 0 8px; background:var(--surface2)}
+.notif-row.urg-red{border-left-color:#C62F24}
+.notif-row.urg-orange{border-left-color:#D97A16}
+.notif-row.urg-yellow{border-left-color:#D9A400}
+.notif-row .pay-note{margin:2px 0; font-size:13px; color:var(--text)}
+.notif-row .actions{margin-top:7px}
+.pay-note{margin:2px 0; font-size:12.5px; color:var(--muted)}
+/* combined bill tick boxes (floor panel, Bill Request, notifications) */
+.cbPerson,.cbPersonN{width:17px; height:17px; accent-color:var(--green); vertical-align:-3px; margin-right:2px}
+.cbLbl{display:inline-flex; align-items:center; gap:3px; margin-right:10px; font-weight:600; color:var(--text)}
+.notifScreen{position:fixed; inset:0; z-index:80; background:rgba(2,5,3,.72); display:flex; align-items:flex-start; justify-content:center; padding:18px 12px; overflow-y:auto}
+.notifCard{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; width:100%; max-width:520px; box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.notifScreenHead{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
+.notifScreenHead b{font-size:16px}
+.histGuest{border-top:1px dashed var(--border); padding:6px 0 2px; margin-top:6px}
+.pendingBanner{background:#3A2F10; border:1px solid var(--gold); border-radius:var(--radius); padding:12px 14px; margin:0 0 12px}
+.pendingBanner .pbRow{display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:8px; flex-wrap:wrap}
+.floorPanel{position:absolute; left:8px; right:8px; bottom:8px; z-index:8; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:8px 14px 12px; box-shadow:0 -6px 22px rgba(0,0,0,.45)}
+.floorPanel .fpHead{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px}
+.floorPanel .fpRow{display:flex; align-items:center; gap:10px; margin:6px 0}
+.floorPanel .fpLbl{width:52px; flex:none; color:var(--muted); font-size:12.5px; font-weight:600}
+/* sheet handle and collapse: the grip folds the sheet down to
+   its title bar, so the floor behind it can be seen mid edit */
+.fpHandle{display:flex; align-items:center; justify-content:center; gap:9px; width:100%; background:none; border:none; padding:3px 0 9px; cursor:pointer}
+.fpGrip{width:46px; height:5px; border-radius:99px; background:var(--border)}
+.fpChev{width:9px; height:9px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg); transition:transform .15s}
+.floorPanel.collapsed .fpChev{transform:rotate(225deg)}
+.floorPanel.collapsed .fpBody{display:none}
+.floorPanel.collapsed .fpHead{margin-bottom:0}
+/* editor controls in two columns on wide screens, so the sheet
+   stays short and leaves the floor the room above it */
+.fpGrid{display:grid; grid-template-columns:1fr; column-gap:22px}
+@media (min-width:1080px){.fpGrid{grid-template-columns:1fr 1fr}}
+.fpNote{margin-top:6px}
+
+/* dashboard */
+.statGrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px}
+.stat{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:15px}
+.stat .num{font-size:25px; font-weight:800; margin-top:3px}
+.stat .cap{color:var(--muted); font-size:12.5px; font-weight:600}
+.chart{display:flex; align-items:flex-end; gap:10px; height:170px; padding:8px 2px 0}
+.barCol{flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end}
+.bar{width:70%; max-width:44px; background:var(--green); border-radius:7px 7px 0 0; min-height:3px}
+.barCol .bl{font-size:11.5px; color:var(--muted); font-weight:600}
+.barCol .bv{font-size:11.5px; font-weight:700}
+.chart.dense{gap:2px}
+.chart.dense .bar{width:82%; max-width:15px}
+.chart.dense .bl{font-size:9.5px}
+.barGrp{display:flex; align-items:flex-end; gap:2px; height:124px}
+.barGrp .bar{width:9px; max-width:9px}
+.bar.exp{background:var(--red)}
+.bar.prof{background:var(--green2)}
+.repCtl{display:flex; gap:8px; align-items:center; margin:0 0 10px}
+.repLegend{display:flex; gap:14px; flex-wrap:wrap; margin:8px 0 2px; font-size:12.5px; color:var(--muted)}
+.repLegend .sw{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px}
+table.tbl{width:100%; border-collapse:collapse; font-size:14px}
+table.tbl th, table.tbl td{text-align:left; padding:8px 6px; border-bottom:1px solid var(--border)}
+table.tbl th{color:var(--muted); font-size:12.5px}
+.pbar{height:12px; background:var(--surface2); border-radius:99px; overflow:hidden}
+.pbar > div{height:100%; background:var(--green)}
+.switch{position:relative; width:44px; height:24px; flex:none}
+.switch input{opacity:0; width:0; height:0}
+.switch .tr{position:absolute; inset:0; background:var(--surface2); border:1px solid var(--border); border-radius:999px; transition:.15s}
+.switch .tr::after{content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:var(--muted); transition:.15s}
+.switch input:checked + .tr{background:var(--green); border-color:var(--green)}
+.switch input:checked + .tr::after{left:22px; background:#fff}
+.threadRow{cursor:pointer}
+.unreadDot{background:var(--red); color:#fff; font-size:11px; border-radius:999px; padding:1px 7px; font-weight:800}
+.chatBox{display:flex; flex-direction:column; gap:8px; max-height:320px; overflow-y:auto; padding:6px 0}
+.msg{max-width:82%; padding:8px 12px; border-radius:13px; font-size:14px}
+.msg.me{align-self:flex-end; background:var(--green); color:#fff}
+.msg.them{align-self:flex-start; background:var(--surface2); border:1px solid var(--border)}
+.msg .who{font-size:11px; opacity:.75; display:block}
+.pillSrc{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px}
+.pillSrc button{background:var(--surface2); border:1px solid var(--border); color:var(--text); border-radius:999px; padding:8px 14px; font-weight:700; font-size:13px}
+.pillSrc button.on{background:var(--green); border-color:var(--green); color:#fff}
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:26px; z-index:90; background:var(--green); color:#fff; padding:11px 18px; border-radius:999px; font-weight:700; font-size:14px; display:none}
+.toast.show{display:block}

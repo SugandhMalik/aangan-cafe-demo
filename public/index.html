@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aangan Cafe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="topIn">
+    <div class="logoDot" id="hubHome" title="Home">A</div>
+    <div id="hubHomeText">
+      <h1 id="cafeName">Aangan Cafe</h1>
+      <div class="tag" id="cafeTag">Demo by PerfectManus</div>
+    </div>
+    <div class="tableBadge hidden" id="tableBadge">Table <span id="tableCode"></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- table picker -->
+  <section id="viewPick">
+    <div class="card">
+      <h3>Pick your table</h3>
+      <div class="muted small">In the real system every table has its own QR code. Here, tap your table to open its menu.</div>
+      <div id="tableAreas"></div>
+    </div>
+  </section>
+
+  <!-- welcome hub -->
+  <section id="viewHub" class="hidden">
+    <div class="hubHero">
+      <div class="hubLogo">A</div>
+      <h2 id="hubCafe">Aangan Cafe</h2>
+      <div class="muted small" id="hubWelcome">Welcome in. Pick what you would like to do.</div>
+      <div class="welcome hidden" id="welcomeBack" style="text-align:left"></div>
+    </div>
+    <div class="hubGrid">
+      <button class="hubCard primary" id="hubOrder">
+        <span class="hubIcon">🍽️</span>
+        <span class="hubTitle">Order food</span>
+        <span class="hubSub">See the menu and order from your table</span>
+      </button>
+      <button class="hubCard" id="hubWifi">
+        <span class="hubIcon">📶</span>
+        <span class="hubTitle">Connect WiFi</span>
+        <span class="hubSub">Get the network name and password</span>
+      </button>
+      <a class="hubCard" id="hubReview" href="#" target="_blank" rel="noopener">
+        <span class="hubIcon">⭐</span>
+        <span class="hubTitle">Review us on Google</span>
+        <span class="hubSub">Tell others about your visit</span>
+      </a>
+      <a class="hubCard" id="hubInsta" href="#" target="_blank" rel="noopener">
+        <span class="hubIcon">📸</span>
+        <span class="hubTitle">Follow us on Instagram</span>
+        <span class="hubSub">See new dishes and offers first</span>
+      </a>
+      <button class="hubCard" id="hubProfile">
+        <span class="hubIcon">👤</span>
+        <span class="hubTitle">My profile</span>
+        <span class="hubSub">Your details and a birthday treat</span>
+      </button>
+    </div>
+    <div class="footNote">Demo by PerfectManus · perfectmanus.com</div>
+  </section>
+
+  <!-- login -->
+  <section id="viewLogin" class="hidden">
+    <div class="card">
+      <h3>Welcome to <span id="loginCafe">the cafe</span></h3>
+      <div class="muted small">Table <b id="loginTable"></b>. Add your name and phone number to start ordering.</div>
+      <div style="height:8px"></div>
+      <label class="lbl" for="inName">Your name</label>
+      <input class="field" id="inName" placeholder="For example, Aarav" autocomplete="name">
+      <label class="lbl" for="inPhone">Phone number</label>
+      <input class="field" id="inPhone" placeholder="10 digit number" inputmode="numeric" maxlength="13" autocomplete="tel">
+      <button class="btn" id="btnLogin">Start ordering</button>
+      <div class="muted tiny" style="margin-top:10px">Demo login, no OTP. Your details are saved so the cafe can greet you on your next visit.</div>
+      <div class="small" id="loginErr" style="color:var(--red); margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- waiting for staff to accept the seat -->
+  <section id="viewWait" class="hidden">
+    <div class="card" style="text-align:center">
+      <h3>You are checked in</h3>
+      <div class="small" id="waitText">You are checked in at your table. The cafe team is confirming your seat. You can order as soon as they accept.</div>
+      <div class="muted tiny" style="margin-top:10px">This page updates on its own. No need to refresh.</div>
+    </div>
+  </section>
+
+  <!-- staff could not confirm the seat -->
+  <section id="viewDeclined" class="hidden">
+    <div class="card" style="text-align:center">
+      <h3>We could not confirm your seat</h3>
+      <div class="small">The cafe team could not confirm your seat this time. Please ask the staff for help and they will sort it out.</div>
+      <div style="height:10px"></div>
+      <button class="btn" id="btnRetrySeat">Try again</button>
+    </div>
+  </section>
+
+  <!-- main -->
+  <section id="viewMain" class="hidden">
+    <div style="margin-top:12px; display:flex; gap:8px"><button class="btn sm ghost" id="btnHome">← Home</button><button class="btn sm ghost" id="btnProfile">Profile</button></div>
+    <div class="strip" id="reqStrip"></div>
+    <div class="tiny muted" style="margin:2px 2px 0">Tap a button and the staff see it with your table number.</div>
+
+    <div class="card hidden" id="reviewCard">
+      <h3>How was your visit?</h3>
+      <div class="small muted">Your review helps the cafe serve you better.</div>
+      <div class="stars" id="reviewStars"></div>
+      <textarea class="field" id="reviewText" rows="2" placeholder="Write a line about your visit (optional)"></textarea>
+      <button class="btn sm" id="btnReview">Send review</button>
+    </div>
+
+    <div class="controls">
+      <input class="searchBox" id="searchBox" placeholder="Search dishes, drinks">
+      <button class="toggle" id="vegToggle"><span class="sw"></span>Veg only</button>
+    </div>
+    <div class="rail" id="catRail"></div>
+    <div id="menuList"></div>
+
+    <div class="card">
+      <h3>While you wait</h3>
+      <div class="small muted">A quick game of tic tac toe against the cafe computer. You are X.</div>
+      <div class="ttt" id="tttBoard"></div>
+      <div class="small" id="tttMsg" style="text-align:center; font-weight:700"></div>
+      <div style="text-align:center; margin-top:8px"><button class="btn sm ghost" id="tttReset">New game</button></div>
+    </div>
+
+    <div class="footNote">Demo by PerfectManus · perfectmanus.com</div>
+  </section>
+
+  <!-- pay link from a printed bill: the guest scans the QR on the
+       paper bill and lands here to pay that exact bill online. The
+       link carries an opaque token only, never a phone number. -->
+  <section id="viewPayLink" class="hidden">
+    <div class="card" style="margin-top:14px">
+      <h3>Pay your bill</h3>
+      <div id="plInfo" class="small muted">Reading your bill…</div>
+      <div id="plBody"></div>
+      <div id="plMsg" class="small" style="margin-top:10px"></div>
+      <div style="height:10px"></div>
+      <a class="btn ghost" id="plMenuLink" href="#" style="display:block; text-align:center; text-decoration:none">See the menu instead</a>
+    </div>
+  </section>
+</div>
+
+<!-- cart bar -->
+<div class="cartBar hidden" id="cartBar">
+  <div class="cartBarIn">
+    <button class="iconBtn" id="btnOrders">My Orders<span class="bdg hidden" id="orderBdg"></span></button>
+    <button class="iconBtn" id="btnChat">Chat<span class="bdg hidden" id="chatBdg"></span></button>
+    <button class="cartMain" id="btnCart"><span id="cartLabel">View cart</span><span id="cartTotal"></span></button>
+  </div>
+</div>
+
+<div class="sheetBack" id="sheetBack"></div>
+
+<!-- dish detail -->
+<section class="sheet" id="sheetDish">
+  <button class="x" data-close>✕</button>
+  <img id="dishImg" style="width:100%; height:210px; object-fit:cover; border-radius:14px" alt="">
+  <h3 id="dishName" style="margin-top:12px"></h3>
+  <div class="muted small" id="dishDesc"></div>
+  <div class="ratingLine" id="dishRating"></div>
+  <div class="row"><span class="price" id="dishPrice" style="font-size:17px"></span><span id="dishAction"></span></div>
+  <div id="dishPairs"></div>
+</section>
+
+<!-- cart -->
+<section class="sheet" id="sheetCart">
+  <button class="x" data-close>✕</button>
+  <h3>Your cart</h3>
+  <div id="cartItems"></div>
+  <label class="lbl" for="orderNote">Cooking note for the kitchen</label>
+  <input class="field" id="orderNote" placeholder="For example, less spicy, no onion">
+  <div id="cartSuggest"></div>
+  <div class="lineItem" style="font-weight:800; font-size:16px"><span>Total</span><span id="cartSheetTotal"></span></div>
+  <div style="height:8px"></div>
+  <button class="btn" id="btnPlace">Place order</button>
+</section>
+
+<!-- my orders -->
+<section class="sheet" id="sheetOrders">
+  <button class="x" data-close>✕</button>
+  <h3>My Orders</h3>
+  <div id="ordersList"></div>
+  <div id="payArea" style="margin-top:12px"></div>
+</section>
+
+<!-- pay -->
+<section class="sheet" id="sheetPay">
+  <button class="x" data-close>✕</button>
+  <h3 id="payTitle">Pay</h3>
+  <div id="payLines"></div>
+  <label class="lbl" id="tipLabel">Add a tip for the team (optional)</label>
+  <div class="tipRow" id="tipRow">
+    <button data-tip="0" class="on">No tip</button>
+    <button data-tip="20">₹20</button>
+    <button data-tip="50">₹50</button>
+    <button data-tip="100">₹100</button>
+  </div>
+  <input class="field" id="tipCustom" placeholder="Or type a custom tip amount" inputmode="numeric">
+  <div class="lineItem" style="font-weight:800; font-size:16px"><span id="payGrandLabel">You pay</span><span id="payGrand"></span></div>
+  <div style="height:8px"></div>
+  <!-- Exactly two ways to pay (Sam, 2026-11-27): by cash, or
+       online through Razorpay. There is no third button. -->
+  <div id="cashArea"></div>
+  <div id="rzpArea"></div>
+  <div id="payMsg" class="small" style="margin-top:10px"></div>
+  <div id="payDone" class="hidden" style="margin-top:12px; text-align:center">
+    <div style="font-size:17px; font-weight:800; color:var(--green2)">Paid. Thank you.</div>
+    <div class="small muted" id="payDoneSub" style="margin-top:4px">Your bill is settled.</div>
+  </div>
+  <div id="rateArea" class="hidden">
+    <h3 style="margin-top:16px">Rate your dishes</h3>
+    <div id="rateList"></div>
+  </div>
+</section>
+
+
+<!-- wifi -->
+<section class="sheet" id="sheetWifi">
+  <button class="x" data-close>✕</button>
+  <h3>Connect WiFi</h3>
+  <div class="row"><span class="muted">Network</span><b id="wifiName"></b></div>
+  <div class="row"><span class="muted">Password</span><b id="wifiPass"></b></div>
+  <div style="height:10px"></div>
+  <button class="btn" id="btnCopyWifi">Copy password</button>
+  <div class="tiny muted" style="margin-top:8px">On most phones you can also long press the password to copy it.</div>
+</section>
+
+<!-- profile -->
+<section class="sheet" id="sheetProfile">
+  <button class="x" data-close>✕</button>
+  <h3>My profile</h3>
+  <div class="row"><span class="muted">Name</span><b id="profName"></b></div>
+  <div class="row"><span class="muted">Phone</span><b id="profPhone"></b></div>
+  <label class="lbl" for="profBirth" style="display:block; margin-top:12px">Your birthdate</label>
+  <input class="field" type="date" id="profBirth">
+  <div class="small muted">Add your birthdate and we will treat you on your birthday.</div>
+  <div style="height:10px"></div>
+  <button class="btn" id="btnProfSave">Save birthdate</button>
+</section>
+
+<!-- chat -->
+<section class="sheet" id="sheetChat">
+  <button class="x" data-close>✕</button>
+  <h3>Chat with the cafe</h3>
+  <div class="chatBox" id="chatBox"></div>
+  <div class="chatSend">
+    <input id="chatInput" placeholder="Type a message">
+    <button id="btnChatSend">Send</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staff · Aangan Cafe</title>
+<link rel="stylesheet" href="staff.css">
+</head>
+<body>
+
+<section id="staffLogin" class="loginWrap">
+  <div class="card" style="text-align:center">
+    <div style="font-size:30px; font-weight:800">A</div>
+    <h3 style="margin-top:4px">Aangan Cafe</h3>
+    <div class="muted small">Staff sign in. Type your code, or tap a demo code below.</div>
+    <input class="field" id="pinInput" type="password" inputmode="numeric" placeholder="Staff code" style="text-align:center; font-size:18px; letter-spacing:.3em">
+    <button class="btn" id="btnPin" style="width:100%">Open staff view</button>
+    <div class="codeRow">
+      <button data-code="2345">Kitchen<br><span class="tiny muted">2345</span></button>
+      <button data-code="3456">Manager<br><span class="tiny muted">3456</span></button>
+      <button data-code="1234">Owner<br><span class="tiny muted">1234</span></button>
+    </div>
+    <div class="small" id="pinErr" style="color:var(--red)"></div>
+    <div class="tiny muted">One link for every role. The code opens the right view.</div>
+  </div>
+</section>
+
+<section id="staffShell" class="shell hidden">
+  <aside class="side">
+    <div class="brand" id="sideCafe">Aangan Cafe</div>
+    <div class="roleLine"><span id="sideRole"></span> · <a href="#" id="logoutLink" style="color:var(--green2)">Sign out</a></div>
+    <div class="navWrap" id="sideNav"></div>
+  </aside>
+  <main class="main" id="staffMain"></main>
+</section>
+
+<div class="toast" id="toast"></div>
+<script src="staff.js"></script>
+</body>
+</html>
